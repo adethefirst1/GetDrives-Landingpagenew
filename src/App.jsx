@@ -17,6 +17,8 @@ const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));
 const FAQPage = lazy(() => import("./pages/FAQPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const GetPassengerPage = lazy(() => import("./pages/GetPassengerPage"));
+const GetDriverPage = lazy(() => import("./pages/GetDriverPage"));
 
 export default function App() {
   return (
@@ -37,6 +39,8 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/faq" element={<FAQPage />} />
+          <Route path="/get-passenger" element={<GetPassengerPage />} />
+          <Route path="/get-driver" element={<GetDriverPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
