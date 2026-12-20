@@ -3,6 +3,22 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/admin/api-proxy/*"
+  to = "https://veilbin.space/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/index.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

@@ -1,6 +1,73 @@
+import { createReadStream, existsSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
+
+function resolveAdminRoot() {
+  const distAdmin = path.join(rootDir, "dist", "admin");
+  const publicAdmin = path.join(rootDir, "public", "admin");
+  if (existsSync(path.join(distAdmin, "index.html"))) return distAdmin;
+  if (existsSync(path.join(publicAdmin, "index.html"))) return publicAdmin;
+  return null;
+}
+
+function serveAdminDashboard() {
+  function middleware(req, res, next) {
+    const url = req.url || "";
+    if (!url.startsWith("/admin")) return next();
+    if (url.startsWith("/admin/api-proxy")) return next();
+
+    const adminRoot = resolveAdminRoot();
+    if (!adminRoot) return next();
+
+    const pathname = decodeURIComponent(url.split("?")[0] || "/admin");
+    const isAdminRoot = pathname === "/admin" || pathname === "/admin/";
+    const relativePath = isAdminRoot ? "" : pathname.replace(/^\/admin\//, "");
+    const filePath = relativePath ? path.join(adminRoot, relativePath) : "";
+
+    if (filePath && existsSync(filePath) && statSync(filePath).isFile()) {
+      return next();
+    }
+
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    createReadStream(path.join(adminRoot, "index.html")).pipe(res);
+  }
+
+  return {
+    name: "serve-admin-dashboard",
+    configureServer(server) {
+      server.middlewares.use(middleware);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(middleware);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), serveAdminDashboard()],
+  server: {
+    proxy: {
+      "/admin/api-proxy": {
+        target: "https://veilbin.space",
+        changeOrigin: true,
+        secure: false,
+        rewrite: (requestPath) => requestPath.replace(/^\/admin\/api-proxy/, ""),
+      },
+    },
+  },
+  preview: {
+    proxy: {
+      "/admin/api-proxy": {
+        target: "https://veilbin.space",
+        changeOrigin: true,
+        secure: false,
+        rewrite: (requestPath) => requestPath.replace(/^\/admin\/api-proxy/, ""),
+      },
+    },
+  },
 });

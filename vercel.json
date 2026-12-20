@@ -1,5 +1,12 @@
 {
   "rewrites": [
+    {
+      "source": "/admin/api-proxy/:path*",
+      "destination": "https://veilbin.space/:path*"
+    },
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/", "destination": "/admin/index.html" },
+    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
