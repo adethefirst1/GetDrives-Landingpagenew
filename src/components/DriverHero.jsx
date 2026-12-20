@@ -1,26 +1,26 @@
 import { motion } from "framer-motion";
-import DriverWaitlistForm from "./DriverWaitlistForm";
+import DriverDownloadCard from "./DriverDownloadCard";
 import { useAccessibleMotion } from "../motionPresets";
 
 const promises = [
   {
-    title: "No fee to join",
-    body: "Free waitlist. You only start driving when we launch in your city.",
+    title: "Download the app",
+    body: "Get the GetDrives Driver app from the App Store or Google Play.",
   },
   {
-    title: "We'll reach out",
-    body: "When your city opens, we contact the number you give us. Nothing to download yet.",
+    title: "Sign up in the app",
+    body: "Create your account and submit your details from your phone.",
   },
   {
-    title: "Priority at launch",
-    body: "Early names get first access to onboarding when GetDrives goes live nearby.",
+    title: "Start earning",
+    body: "Go online when you are ready and accept trips that work for you.",
   },
 ];
 
 const strip = [
-  { main: "1 MIN", label: "TO JOIN" },
-  { main: "₦0", label: "TO SIGN UP" },
-  { main: "REACH OUT", label: "WHEN WE LAUNCH" },
+  { main: "iOS", label: "APP STORE" },
+  { main: "ANDROID", label: "GOOGLE PLAY" },
+  { main: "DRIVE", label: "WHEN YOU WANT" },
 ];
 
 function PromiseList({ className = "" }) {
@@ -76,31 +76,30 @@ export default function DriverHero() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-orange" />
               </span>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-orange">
-                Driver waitlist · Early access
+                Now live · Driver app
               </p>
             </div>
 
             <h1 className="font-extrabold uppercase leading-[0.92] tracking-tighter text-[clamp(2.35rem,7vw,4.5rem)]">
-              <span className="block text-white">Be first</span>
-              <span className="block text-white">to drive.</span>
-              <span className="block text-brand-orange">Earn on your terms.</span>
+              <span className="block text-white">Drive today.</span>
+              <span className="block text-white">Earn on</span>
+              <span className="block text-brand-orange">your terms.</span>
             </h1>
 
             <p className="mt-8 max-w-xl text-base leading-relaxed text-[#BBBBBB] md:text-lg">
-              We&apos;re signing up drivers before we launch in each city. Join the
-              waitlist today. It&apos;s free, and there&apos;s no app to download yet.
-              We&apos;ll reach out when GetDrives goes live where you are.
+              Download the GetDrives Driver app on iOS or Android. Choose when you
+              drive, accept trips that work for you, and get paid.
             </p>
 
             <PromiseList className="mt-10 hidden space-y-6 lg:block" />
           </motion.div>
 
           <motion.div
-            id="waitlist"
+            id="download"
             className="order-2 scroll-mt-28 min-w-0 w-full lg:justify-self-end"
             {...m.heroImageBlock}
           >
-            <DriverWaitlistForm />
+            <DriverDownloadCard />
           </motion.div>
 
           <PromiseList className="order-3 space-y-6 lg:hidden" />
@@ -112,9 +111,7 @@ export default function DriverHero() {
               <div key={item.label} className="flex flex-col items-center">
                 <p className="font-black uppercase leading-none tracking-tighter text-[clamp(1.75rem,4vw,2.75rem)] text-white">
                   {item.main}
-                  {item.main !== "REACH OUT" ? (
-                    <span className="text-brand-orange">.</span>
-                  ) : null}
+                  <span className="text-brand-orange">.</span>
                 </p>
                 <p className="mt-3 text-sm font-medium uppercase tracking-[0.12em] text-[#888888]">
                   {item.label}

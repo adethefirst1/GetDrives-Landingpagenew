@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { PATH_DRIVE_WITH_US } from "../ctaCopy";
+import { PATH_DOWNLOAD } from "../ctaCopy";
 import { trackEvent } from "../lib/analytics";
 import Logo from "./Logo";
 import { useAccessibleMotion } from "../motionPresets";
@@ -153,12 +153,12 @@ export default function Navbar() {
 
         <div className="relative z-10 flex items-center gap-2">
           <MotionLink
-            to={`${PATH_DRIVE_WITH_US}#waitlist`}
+            to={PATH_DOWNLOAD}
             className="relative hidden rounded-md bg-brand-orange px-6 py-3.5 text-xs font-bold uppercase tracking-wide text-white hover:opacity-95 md:inline-flex"
             {...m.buttonHoverProps}
-            onClick={() => trackEvent("cta_drive_click")}
+            onClick={() => trackEvent("cta_download_click")}
           >
-            JOIN THE WAITLIST
+            DOWNLOAD THE APP
           </MotionLink>
 
           <button
@@ -253,15 +253,15 @@ export default function Navbar() {
                   FAQ
                 </NavLink>
                 <MotionLink
-                  to={`${PATH_DRIVE_WITH_US}#waitlist`}
+                  to={PATH_DOWNLOAD}
                   className="mt-2 flex min-h-[48px] w-full items-center justify-center rounded-md bg-brand-orange px-6 text-sm font-bold uppercase tracking-wide text-white hover:opacity-95"
                   {...m.buttonHoverProps}
                   onClick={() => {
-                    trackEvent("cta_drive_click");
+                    trackEvent("cta_download_click");
                     close();
                   }}
                 >
-                  JOIN THE WAITLIST
+                  DOWNLOAD THE APP
                 </MotionLink>
               </div>
             </motion.nav>

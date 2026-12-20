@@ -4,7 +4,7 @@ import { useEffect } from "react";
 export const DOCUMENT_TITLES = {
   home: "Set Your Fare, Choose Your Ride | GetDrives",
   services: "Ride & Delivery Services | GetDrives",
-  driveWithUs: "Join the Driver Waitlist | GetDrives",
+  driveWithUs: "Drive with GetDrives | Download the Driver App",
   about: "About GetDrives",
   faq: "FAQ | GetDrives",
   download: "Download the GetDrives App",

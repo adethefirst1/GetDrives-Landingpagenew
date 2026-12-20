@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { PATH_DRIVE_WITH_US } from "../ctaCopy";
+import { PATH_GET_DRIVER } from "../ctaCopy";
 import { trackEvent } from "../lib/analytics";
 import ResponsivePicture from "./ResponsivePicture";
 import { useAccessibleMotion } from "../motionPresets";
@@ -26,8 +26,8 @@ export default function DriverFeature() {
             <span className="block text-brand-orange">terms.</span>
           </h2>
           <p className="w-full max-w-[90%] text-base leading-relaxed sm:max-w-xl text-brand-gray">
-            Drive when it suits you and earn without pressure. Join the waitlist
-            now and we&apos;ll reach you before launch.
+            Drive when it suits you and earn without pressure. Download the
+            Driver app and start when you are ready.
           </p>
           <div className="flex flex-wrap gap-2">
             {tags.map((t) => (
@@ -40,15 +40,15 @@ export default function DriverFeature() {
             ))}
           </div>
           <MotionLink
-            to={PATH_DRIVE_WITH_US}
+            to={PATH_GET_DRIVER}
             className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-brand-orange px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:opacity-95 md:w-auto md:max-w-sm"
             {...m.buttonHoverProps}
-            onClick={() => trackEvent("cta_drive_click")}
+            onClick={() => trackEvent("cta_download_click", { role: "driver" })}
           >
-            JOIN THE WAITLIST
+            DOWNLOAD THE DRIVER APP
           </MotionLink>
           <p className="w-full max-w-[90%] text-sm leading-relaxed text-brand-gray/80 sm:max-w-xl">
-            No fee to join. We&apos;ll reach out when your city goes live.
+            Free to download. Available on iOS and Android.
           </p>
         </motion.div>
 

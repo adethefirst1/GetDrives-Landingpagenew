@@ -1,19 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { storeUrlFor } from "../ctaCopy";
+import { detectPlatform } from "../lib/detectPlatform";
 import { trackEvent } from "../lib/analytics";
 import { DOCUMENT_TITLES, useDocumentTitle } from "../useDocumentTitle";
 
-/**
- * ============================================================
- *  CHANGE THESE WHEN YOUR REAL QR CODES ARE READY
- * ============================================================
- * `qrImage`  -> the picture shown on screen. Right now it is a DUMMY
- *               generated on the fly. Replace it with your own image,
- *               e.g. "/qr-passenger.png" (put the file in /public).
- * `link`     -> the redirect page the QR code should open when scanned.
- *               This is what your real QR code must point to.
- */
 const SITE_URL = "https://getdrives.com";
 
 const ROLES = {
@@ -21,9 +13,6 @@ const ROLES = {
     label: "Passenger",
     link: `${SITE_URL}/get-passenger`,
     qrImage: "/passenger-code.png",
-    qrImage: `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(
-      `${SITE_URL}/get-passenger`
-    )}`,
   },
   driver: {
     label: "Driver",
@@ -35,24 +24,13 @@ const ROLES = {
 export default function DownloadPage() {
   useDocumentTitle(DOCUMENT_TITLES.download);
 
-  // "passenger" | "driver" | null
   const [selected, setSelected] = useState(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  // On a phone you can't scan your own screen, so we send people
-  // straight to the redirect page instead of showing a QR code.
-  useEffect(() => {
-    const mq = window.matchMedia("(pointer: coarse)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   function handleSelect(role) {
     trackEvent("cta_download_click", { role });
-    if (isMobile) {
-      window.location.href = `/get-${role}`;
+    const platform = detectPlatform();
+    if (platform === "ios" || platform === "android") {
+      window.location.href = storeUrlFor(role, platform);
       return;
     }
     setSelected(role);
@@ -104,7 +82,6 @@ export default function DownloadPage() {
               </button>
             </div>
 
-            {/* QR panel: only appears after a button is clicked (desktop) */}
             {active && (
               <div
                 className="mt-10 flex max-w-md flex-col items-center gap-4 rounded-lg border border-white/10 bg-white/5 p-6 text-center sm:flex-row sm:text-left"
@@ -112,7 +89,6 @@ export default function DownloadPage() {
                 aria-live="polite"
                 aria-label={`QR code to download the ${active.label} app`}
               >
-                {/* QR IMAGE: swap `active.qrImage` (see ROLES above) for your real QR */}
                 <img
                   src={active.qrImage}
                   alt={`QR code to download the ${active.label} app`}
@@ -138,4 +114,3 @@ export default function DownloadPage() {
     </div>
   );
 }
-

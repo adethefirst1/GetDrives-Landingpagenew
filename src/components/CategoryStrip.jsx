@@ -1,30 +1,30 @@
 const simpleItems = [
-  "CITY RIDES",
-  "PREMIUM RIDES",
+  "STANDARD RIDES",
+  "SHARED RIDES",
+  "HOURLY RIDES",
+  "INTERSTATE",
   "LOGISTICS & DELIVERY",
-  "CORPORATE ACCOUNTS",
-  "INTERCITY TRIPS",
   "NO SURGE PRICING",
   "SET YOUR FARE",
 ];
 
 /** Drive page: auto-scrolling ticker; copy and colors match UI mock. */
 const driveMarqueeItems = [
-  "CITY RIDES",
-  "PREMIUM RIDES",
+  "STANDARD RIDES",
+  "SHARED RIDES",
+  "HOURLY RIDES",
+  "INTERSTATE",
   "LOGISTICS & DELIVERY",
-  "CORPORATE ACCOUNTS",
-  "INTERCITY TRIPS",
   "NO SURGE PRICING",
   "SET YOUR OWN PRICE",
 ];
 
 const items = [
-  { label: "CITY RIDES", Icon: IconCar },
-  { label: "PREMIUM RIDES", Icon: IconCrown },
+  { label: "STANDARD RIDES", Icon: IconCar },
+  { label: "SHARED RIDES", Icon: IconCar },
+  { label: "HOURLY RIDES", Icon: IconBrief },
+  { label: "INTERSTATE", Icon: IconTruck },
   { label: "DELIVERY SERVICES", Icon: IconBox },
-  { label: "BUSINESS SOLUTIONS", Icon: IconBrief },
-  { label: "COURIER SERVICES", Icon: IconTruck },
   { label: "24/7 SUPPORT", Icon: IconHeadset },
 ];
 
@@ -36,19 +36,6 @@ function IconCar({ className }) {
         strokeLinejoin="round"
         strokeWidth={1.5}
         d="M8 17h8M5 17h1a2 2 0 002-2V9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 002 2h1M5 17a2 2 0 100 4h14a2 2 0 100-4"
-      />
-    </svg>
-  );
-}
-
-function IconCrown({ className }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.5}
-        d="M5 3l2.5 7L12 6l4.5 4L19 3M5 21h14"
       />
     </svg>
   );

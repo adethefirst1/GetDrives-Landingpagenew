@@ -1,23 +1,23 @@
 const steps = [
   {
     n: "01",
-    title: "JOIN THE WAITLIST",
-    body: "About a minute. Tell us your city, what you drive, and when you could start.",
+    title: "DOWNLOAD THE APP",
+    body: "Get the GetDrives Driver app from the App Store or Google Play.",
   },
   {
     n: "02",
-    title: "WE REACH OUT",
-    body: "When your city is next, we contact the number you gave us. Nothing to download yet.",
+    title: "CREATE YOUR ACCOUNT",
+    body: "Sign up in the app and add your details from your phone.",
   },
   {
     n: "03",
     title: "GET APPROVED",
-    body: "You don't need documents yet. Vehicle checks happen when your city opens.",
+    body: "Complete vehicle and document checks so you can go online.",
   },
   {
     n: "04",
-    title: "GO LIVE IN YOUR CITY",
-    body: "Be among the first drivers online when GetDrives launches where you are.",
+    title: "START DRIVING",
+    body: "Accept trips, set your hours, and earn on your terms.",
   },
 ];
 
@@ -29,7 +29,7 @@ export default function StepsSection() {
           HOW IT WORKS
         </p>
         <h2 className="mt-4 max-w-5xl text-left font-extrabold uppercase leading-[0.92] tracking-tighter text-[clamp(1.75rem,4vw,2.75rem)] text-white">
-          <span className="block">FROM THE LIST</span>
+          <span className="block">FROM THE APP</span>
           <span className="block">TO THE ROAD.</span>
         </h2>
 

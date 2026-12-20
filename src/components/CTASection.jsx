@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { PATH_DOWNLOAD, PATH_DRIVE_WITH_US } from "../ctaCopy";
+import { PATH_DOWNLOAD, PATH_DRIVE_WITH_US, PATH_GET_DRIVER } from "../ctaCopy";
 import { trackEvent } from "../lib/analytics";
 import { useAccessibleMotion } from "../motionPresets";
 
@@ -55,17 +55,17 @@ export default function CTASection({ variant = "services" }) {
       >
         <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-10 px-6 sm:px-8 md:px-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-12 xl:gap-20">
           <h2 className="max-w-xl text-left font-extrabold uppercase tracking-tighter text-[clamp(2.25rem,6vw,4rem)] leading-[0.82] lg:max-w-2xl">
-            <span className="block text-white">YOUR CITY IS NEXT.</span>
-            <span className="block text-[#FF9E7D]">GET ON THE LIST.</span>
+            <span className="block text-white">START DRIVING</span>
+            <span className="block text-[#FF9E7D]">TODAY.</span>
           </h2>
           <div className="flex w-full flex-col gap-3.5 sm:flex-row sm:justify-end sm:gap-4 lg:w-auto lg:shrink-0">
             <MotionLink
-              to={`${PATH_DRIVE_WITH_US}#waitlist`}
+              to={PATH_GET_DRIVER}
               className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-none bg-white px-8 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500] hover:opacity-95 sm:flex-initial sm:min-w-[12rem] md:px-10"
               {...m.buttonHoverProps}
-              onClick={() => trackEvent("cta_drive_click")}
+              onClick={() => trackEvent("cta_download_click", { role: "driver" })}
             >
-              JOIN THE WAITLIST
+              DOWNLOAD THE APP
             </MotionLink>
             <motion.a
               href="mailto:hello@getdrives.com"
@@ -136,11 +136,12 @@ export default function CTASection({ variant = "services" }) {
               CONTACT SUPPORT
             </motion.a>
             <MotionLink
-              to={PATH_DRIVE_WITH_US}
+              to={PATH_DOWNLOAD}
               className="inline-flex min-h-[48px] items-center justify-center rounded-none bg-[#B23B00] px-6 py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] text-white hover:opacity-95"
               {...m.buttonHoverProps}
+              onClick={() => trackEvent("cta_download_click")}
             >
-              JOIN THE WAITLIST
+              DOWNLOAD THE APP
             </MotionLink>
           </div>
         </div>

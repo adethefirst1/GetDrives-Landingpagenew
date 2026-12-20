@@ -3,7 +3,7 @@ import { trackEvent } from "../lib/analytics";
 import Logo from "./Logo";
 
 const aboutCompany = ["About Us", "Careers", "FAQ", "Press", "Blog"];
-const aboutServices = ["Get Ride", "Get Lift", "Delivery", "Renting"];
+const aboutServices = ["Standard", "Shared", "Hourly", "Interstate"];
 const aboutDrivers = [
   "Sign up to drive",
   "Earnings",
@@ -12,7 +12,7 @@ const aboutDrivers = [
 ];
 
 const homeCompany = ["About Us", "Careers", "FAQ", "Press", "Blog"];
-const homeServices = ["City Rides", "Premium", "Delivery", "Business"];
+const homeServices = ["Standard", "Shared", "Hourly", "Interstate"];
 const homeDrivers = [
   "Sign Up to Drive",
   "Earnings",
@@ -195,7 +195,7 @@ export default function Footer({ variant = "home" }) {
               {aboutDrivers.map((label) => (
                 <li key={label}>
                   {label === "Sign up to drive" ? (
-                    <FooterLink to="/drive-with-us#waitlist" navLabel={label}>
+                    <FooterLink to="/drive-with-us" navLabel={label}>
                       {label}
                     </FooterLink>
                   ) : label === "FAQ" ? (
@@ -293,7 +293,7 @@ export default function Footer({ variant = "home" }) {
             {homeDrivers.map((label) => (
               <li key={label}>
                 {label === "Sign Up to Drive" ? (
-                  <FooterLink to="/drive-with-us#waitlist" navLabel={label}>
+                  <FooterLink to="/drive-with-us" navLabel={label}>
                     {label}
                   </FooterLink>
                 ) : label === "FAQ" ? (

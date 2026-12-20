@@ -8,13 +8,7 @@ import { useAccessibleMotion } from "../motionPresets";
 
 const MotionLink = motion(Link);
 
-const rideTags = [
-  "STANDARD",
-  "PLUS",
-  "PREMIUM",
-  "SHARED RIDES",
-  "AIRPORT TRANSFERS APP",
-];
+const rideTags = ["STANDARD", "SHARED", "HOURLY", "INTERSTATE"];
 
 export default function RideSection() {
   const m = useAccessibleMotion();
