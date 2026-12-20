@@ -60,24 +60,40 @@ export default function DownloadPage() {
                 type="button"
                 aria-pressed={selected === "passenger"}
                 onClick={() => handleSelect("passenger")}
-                className={`inline-flex w-full items-center justify-center rounded-md px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white sm:w-auto ${
+                className={`inline-flex w-full items-center justify-center gap-2.5 rounded-md px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white sm:w-auto ${
                   selected === "passenger"
                     ? "bg-brand-orange ring-2 ring-white"
                     : "bg-brand-orange hover:opacity-95"
                 }`}
               >
+                <img
+                  src="/passenger-app-icon.png"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 shrink-0 rounded-md object-cover"
+                  aria-hidden
+                />
                 DOWNLOAD AS A PASSENGER
               </button>
               <button
                 type="button"
                 aria-pressed={selected === "driver"}
                 onClick={() => handleSelect("driver")}
-                className={`inline-flex w-full items-center justify-center rounded-md border bg-transparent px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:bg-white/5 sm:w-auto ${
+                className={`inline-flex w-full items-center justify-center gap-2.5 rounded-md border bg-transparent px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:bg-white/5 sm:w-auto ${
                   selected === "driver"
                     ? "border-brand-orange ring-2 ring-brand-orange"
                     : "border-white"
                 }`}
               >
+                <img
+                  src="/driver-app-icon.png"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 shrink-0 rounded-md object-cover"
+                  aria-hidden
+                />
                 DOWNLOAD AS A DRIVER
               </button>
             </div>

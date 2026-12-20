@@ -24,10 +24,18 @@ export default function DriverDownloadCard() {
 
       <MotionLink
         to={PATH_GET_DRIVER}
-        className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-brand-orange px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:opacity-95"
+        className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-md bg-brand-orange px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:opacity-95"
         {...m.buttonHoverProps}
         onClick={() => trackEvent("cta_download_click", { role: "driver" })}
       >
+        <img
+          src="/driver-app-icon.png"
+          alt=""
+          width={28}
+          height={28}
+          className="h-7 w-7 shrink-0 rounded-md object-cover"
+          aria-hidden
+        />
         Download as a Driver
       </MotionLink>
 

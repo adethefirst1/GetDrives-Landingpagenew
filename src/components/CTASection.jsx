@@ -61,10 +61,18 @@ export default function CTASection({ variant = "services" }) {
           <div className="flex w-full flex-col gap-3.5 sm:flex-row sm:justify-end sm:gap-4 lg:w-auto lg:shrink-0">
             <MotionLink
               to={PATH_GET_DRIVER}
-              className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-none bg-white px-8 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500] hover:opacity-95 sm:flex-initial sm:min-w-[12rem] md:px-10"
+              className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2.5 rounded-none bg-white px-8 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#FF5500] hover:opacity-95 sm:flex-initial sm:min-w-[12rem] md:px-10"
               {...m.buttonHoverProps}
               onClick={() => trackEvent("cta_download_click", { role: "driver" })}
             >
+              <img
+                src="/driver-app-icon.png"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0 rounded-md object-cover"
+                aria-hidden
+              />
               DOWNLOAD THE APP
             </MotionLink>
             <motion.a

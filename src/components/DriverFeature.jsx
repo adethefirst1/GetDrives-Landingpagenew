@@ -41,10 +41,18 @@ export default function DriverFeature() {
           </div>
           <MotionLink
             to={PATH_GET_DRIVER}
-            className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-brand-orange px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:opacity-95 md:w-auto md:max-w-sm"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-brand-orange px-6 py-3.5 text-center text-sm font-bold uppercase tracking-wide text-white hover:opacity-95 md:w-auto md:max-w-sm"
             {...m.buttonHoverProps}
             onClick={() => trackEvent("cta_download_click", { role: "driver" })}
           >
+            <img
+              src="/driver-app-icon.png"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0 rounded-md object-cover"
+              aria-hidden
+            />
             DOWNLOAD THE DRIVER APP
           </MotionLink>
           <p className="w-full max-w-[90%] text-sm leading-relaxed text-brand-gray/80 sm:max-w-xl">
