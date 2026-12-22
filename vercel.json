@@ -1,12 +1,12 @@
 {
   "rewrites": [
     {
-      "source": "/admin/api-proxy/:path*",
-      "destination": "https://veilbin.space/:path*"
+      "source": "/gd-console/api-proxy/:path*",
+      "destination": "https://getdrivesproject.com/:path*"
     },
-    { "source": "/admin", "destination": "/admin/index.html" },
-    { "source": "/admin/", "destination": "/admin/index.html" },
-    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
+    { "source": "/gd-console", "destination": "/gd-console/index.html" },
+    { "source": "/gd-console/", "destination": "/gd-console/index.html" },
+    { "source": "/gd-console/(.*)", "destination": "/gd-console/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

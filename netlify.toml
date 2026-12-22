@@ -3,19 +3,19 @@
   publish = "dist"
 
 [[redirects]]
-  from = "/admin/api-proxy/*"
-  to = "https://veilbin.space/:splat"
+  from = "/gd-console/api-proxy/*"
+  to = "https://getdrivesproject.com/:splat"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/admin"
-  to = "/admin/index.html"
+  from = "/gd-console"
+  to = "/gd-console/index.html"
   status = 200
 
 [[redirects]]
-  from = "/admin/*"
-  to = "/admin/index.html"
+  from = "/gd-console/*"
+  to = "/gd-console/index.html"
   status = 200
 
 [[redirects]]
